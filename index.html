@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>国际傲娇倾向评估量表（ITAS-21）</title>
+<style>
+:root{--bg:#e9eef3;--paper:#fbfcfd;--ink:#1d2b3a;--sub:#5b6b7b;--line:#c5d0db;--navy:#1f3a5f;--red:#c0392b;--pink:#d6457a;--ok:#e8eff7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--paper:#18212b;--ink:#e6edf4;--sub:#93a3b3;--line:#2e3c4b;--navy:#8fb4e3;--red:#ff6b5b;--pink:#ff7aa8;--ok:#223244;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161d;--paper:#18212b;--ink:#e6edf4;--sub:#93a3b3;--line:#2e3c4b;--navy:#8fb4e3;--red:#ff6b5b;--pink:#ff7aa8;--ok:#223244;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;line-height:1.75;min-height:100vh;padding:16px}
+.sheet{max-width:560px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--navy);padding:22px 20px 26px;position:relative;overflow:hidden}
+h1{font-size:1.2rem;margin:0 0 2px;color:var(--navy);letter-spacing:.04em}
+.meta{font-size:.78rem;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.bar{height:6px;background:var(--ok);border-radius:3px;margin:0 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--navy);transition:width .4s}
+.cnt{font-size:.8rem;color:var(--sub);margin-bottom:12px}
+.q{font-size:1.05rem;font-weight:700;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 13px;margin-bottom:9px;cursor:pointer;line-height:1.55}
+.opt:hover,.opt:focus-visible{border-color:var(--navy);background:var(--ok);outline:none}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.pick{opacity:1;border-color:var(--pink);background:var(--ok)}
+.note{min-height:3.2em;font-size:.84rem;color:var(--pink);margin-top:6px}
+.btn{font:inherit;font-size:1rem;background:var(--navy);color:var(--paper);border:0;border-radius:6px;padding:11px 20px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.disc{font-size:.8rem;color:var(--sub);margin:14px 0 18px}
+.load p{margin:6px 0;font-size:.9rem;color:var(--sub)}
+.big{font-size:3.4rem;font-weight:700;color:var(--pink);line-height:1.1;margin:4px 0}
+.title{font-size:1.25rem;font-weight:700;color:var(--navy);margin:0 0 8px}
+.stamp{position:absolute;right:14px;top:70px;border:3px solid var(--red);color:var(--red);font-weight:700;font-size:1.3rem;padding:2px 10px;border-radius:4px;transform:rotate(12deg);opacity:0;letter-spacing:.1em}
+.stamp.on{animation:st .35s ease-out forwards}
+@keyframes st{0%{transform:rotate(12deg) scale(2.2);opacity:0}100%{transform:rotate(12deg) scale(1);opacity:.9}}
+.dim{margin:10px 0}
+.dim span{font-size:.85rem;display:flex;justify-content:space-between}
+.dim .t{height:8px;background:var(--ok);border-radius:4px;overflow:hidden;margin-top:3px}
+.dim .t i{display:block;height:100%;background:var(--pink);width:0;transition:width 1s}
+.dx{background:var(--ok);border-left:4px solid var(--pink);padding:10px 12px;font-size:.9rem;margin:16px 0;border-radius:0 6px 6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.re{font-size:.88rem;color:var(--red);min-height:1.8em;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main class="sheet" id="app"></main>
+<script>
+var SC=["完全不符合","不太符合","不确定","比较符合","完全符合"];
+var Q=[
+["认知层面","我认为自己的真实想法，与我说出口的话高度一致。"],
+["认知层面","当别人猜中我的心思时，我会感到不自在。"],
+["认知层面","比起直接表达，我更习惯让对方自己领会。"],
+["认知层面","我很少承认自己在意某件事，即使事实上我很在意。"],
+["认知层面","我对“被看穿”这件事保持着高度警惕。"],
+["认知层面","我曾经说过“无所谓”，但之后反复回想过这件事。"],
+["情绪层面","收到赞美时，我的第一反应是转移话题。"],
+["情绪层面","我时常觉得，坦率地表达好感是一种风险。"],
+["情绪层面","我能轻松地说出“我很需要你”这类话。"],
+["情绪层面","被人关心时，我会下意识回答“不用麻烦了”。"],
+["情绪层面","我的情绪表达强度，通常低于我的实际感受。"],
+["情绪层面","当我不高兴时，我倾向于说“我没事”。"],
+["社交层面","我会为别人做一些事，但不希望对方知道是我做的。"],
+["社交层面","即使很想见一个人，我也会等对方先开口。"],
+["社交层面","我曾经因为过于嘴硬而错过某些机会。"],
+["社交层面","在被拒绝之前，我通常会先拒绝对方。"],
+["社交层面","我会因为别人一句无心的话而思考很久。"],
+["社交层面","在亲近的人面前，我反而比在陌生人面前更不坦率。"],
+["自我评价","我认为自己是一个善于表达的人。"],
+["自我评价","如果有人说我“傲娇”，我会立刻想要反驳。"],
+["自我评价","我在这份测试中的所有回答都完全诚实。"],
+["自我评价","我认为这份测试的结论对我毫无影响。"],
+["自我评价","我完成这份测试，只是出于偶然。"],
+["自我评价","我现在很期待看到自己的测试结果。"]
+];
+var TITLES=["高阶防御型傲娇（Type-D）","全向性傲娇综合征（完全体）","隐性傲娇·三级临床确诊","表里不一型傲娇（教科书级）","口是心非·特级认证","慢性傲娇伴随性嘴硬"];
+var DX=["经交叉验证，受测者在正向计分题与反向计分题上均得出相同结论，说明无论如何作答，结论均不会改变。文献中将此现象称为“全向傲娇”。","测谎量表（第 21 题）显示：回答过于诚实，同样被视为高阶傲娇的特征。受测者的诚实与不诚实，均已计入指数。","统计显示，受测者对本结论的反驳倾向，与傲娇程度呈显著正相关（r = 0.98，p < 0.001）。也就是说，您越想否认，指数越高。","受测者在所有维度上均显著高于常模。建议：不必治疗，也无法治疗，请身边的人学会把“不要”翻译成“要”。"];
+var DIMS=["言行不一致系数","防御性否认倾向","情感外显阈值","反向表达熵","嘴硬稳定性"];
+var RE=["复议结论：驳回。申请复议属于“防御性否认”，已计入指数。","第二次复议：驳回。系统检测到您的情绪波动，建议先喝口水。","第三次复议：驳回。多次点击本按钮，说明您其实很在意结果。","终审结论：维持原判。再点也不会改，别点了。"];
+var app=document.getElementById("app"),i=0,ri=0,timer=null,runs=0;
+function head(){return '<h1>国际傲娇倾向评估量表（ITAS-24）</h1><div class="meta">编号 TSN-2026-'+(1000+Math.floor(Math.random()*9000))+'　|　Cronbach’s α = 0.97　|　常模样本 N = 3,000,000</div>'}
+function start(){clearTimeout(timer);i=0;ri=0;
+app.innerHTML=head()+'<p>本量表采用五级李克特评分，共 '+Q.length+' 题，分为认知、情绪、社交、自我评价四个维度，用时约 4 分钟。请根据最近半年的真实情况作答。</p><p class="disc">声明：本量表结论客观、公正、不可更改。无论如何作答，量表均能给出有效结论。</p><button class="btn" id="go">开始评估</button>'+(runs?'<p class="disc">第 '+(runs+1)+' 次评估。重测信度很高，结果将与上次一致。</p>':'');
+document.getElementById("go").onclick=showQ}
+function showQ(){var q=Q[i];
+app.innerHTML=head()+'<div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="cnt">'+q[0]+'　第 '+(i+1)+' / '+Q.length+' 题</div><p class="q">'+q[1]+'</p><div id="opts"></div>';
+var box=document.getElementById("opts");
+SC.forEach(function(o,k){var b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=function(){pick(k)};box.appendChild(b)})}
+function pick(k){document.querySelectorAll(".opt").forEach(function(b,n){b.disabled=true;if(n==k)b.classList.add("pick")});timer=setTimeout(function(){i++;if(i<Q.length)showQ();else analyze()},280)}
+function analyze(){var steps=["正在录入作答数据……","正在进行因子分析与信度检验……","正在校正“随便选的”干扰项……","正在校正社会赞许性偏差……","正在生成最终结论……"],n=0;
+app.innerHTML=head()+'<div class="load" id="ld"></div>';
+var ld=document.getElementById("ld");
+(function nx(){if(n<steps.length){var p=document.createElement("p");p.textContent=steps[n++];ld.appendChild(p);timer=setTimeout(nx,800)}else timer=setTimeout(result,600)})()}
+function result(){runs++;var pct=128+Math.floor(Math.random()*70);
+var t=TITLES[Math.floor(Math.random()*TITLES.length)],d=DX[Math.floor(Math.random()*DX.length)];
+var dh=DIMS.map(function(x){var v=112+Math.floor(Math.random()*88);return '<div class="dim"><span><b>'+x+'</b><em>'+v+'%</em></span><div class="t"><i data-w="'+Math.min(100,v)+'"></i></div></div>'}).join("");
+app.innerHTML=head()+'<div class="stamp" id="st">确诊</div><div class="cnt">评估结论</div><div class="big" id="num">0%</div><p class="title">'+t+'</p><p style="margin:0;font-size:.9rem;color:var(--sub)">傲娇指数（常模上限 100%，已被受测者突破）</p>'+dh+'<div class="dx"><b>诊断意见：</b>'+d+'</div><p class="disc">测谎效度：通过。但通过得太顺利，反而可疑。</p><div class="row"><button class="btn ghost" id="rv">我不服，申请复议</button><button class="btn" id="rt">重新评估</button></div><div class="re" id="re" aria-live="polite"></div>';
+var el=document.getElementById("num"),c=0,step=Math.ceil(pct/40),iv=setInterval(function(){c=Math.min(pct,c+step);el.textContent=c+"%";if(c>=pct){clearInterval(iv);document.getElementById("st").classList.add("on");document.querySelectorAll(".t i").forEach(function(x){x.style.width=x.dataset.w+"%"})}},35);
+document.getElementById("rv").onclick=function(){document.getElementById("re").textContent=RE[Math.min(ri++,RE.length-1)]};
+document.getElementById("rt").onclick=start}
+start();
+</script>
+</body>
+</html>
